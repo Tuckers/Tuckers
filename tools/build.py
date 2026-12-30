@@ -28,8 +28,6 @@ THEMES = {
     "light": {"ink": "#111111", "muted": "#6a6a6a"},
     "dark": {"ink": "#e1e1e1", "muted": "#909090"},
 }
-AMBER = "#f6ad35"
-AMBER_INK = "#111111"
 
 # The README column on a GitHub profile is 846px wide; everything is drawn at
 # that size and scales down from there.
@@ -123,21 +121,9 @@ def header(theme, colors):
     name, _, _ = text("tucker spofford", -4, 160, MEDIUM, 92, ink, tracking=-2.2)
     body.append(name)
 
-    lead, left, width = text("design director who ", 0, 216, REGULAR, 31, ink)
-    body.append(lead)
-    marked_x = left + width + 7
-    marked = outline("ships", REGULAR, 31)
-    # The site's hover state, held still: amber behind dark ink.
-    body.append(f'<rect x="{n(marked_x - 7)}" y="186" width="{n(marked["width"] + 14)}" height="42" fill="{AMBER}"/>')
-    body.append(text("ships", marked_x, 216, REGULAR, 31, AMBER_INK)[0])
+    body.append(text("design director", 0, 216, REGULAR, 31, ink)[0])
 
-    write("header", theme, WIDTH, 236, body, "Tucker Spofford, design director who ships")
-
-
-def label(slug, string, theme, colors):
-    words, _, width = text(string, 20, 19, MEDIUM, 20, colors["ink"], tracking=0.1)
-    body = [f'<rect x="0" y="7" width="11" height="11" fill="{AMBER}"/>', words]
-    write(f"label-{slug}", theme, round(20 + width + 2), 26, body, string)
+    write("header", theme, WIDTH, 236, body, "Tucker Spofford, design director")
 
 
 def card(slug, title, caption, theme, colors, column, columns, image_height, sizes):
@@ -169,14 +155,6 @@ def main():
 
     for theme, colors in THEMES.items():
         header(theme, colors)
-
-        for slug, string in [
-            ("building-now", "building now"),
-            ("away-from-the-keyboard", "away from the keyboard"),
-            ("working-with", "working with"),
-            ("find-me", "find me"),
-        ]:
-            label(slug, string, theme, colors)
 
         projects = [
             ("paramecium", "paramecium", "parametric cad for people who make things"),
